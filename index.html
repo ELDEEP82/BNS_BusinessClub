@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNS Business Club — الفرص والتدريبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9962A;
+    --gold-light: #E8C46A;
+    --gold-glow: rgba(201,150,42,0.18);
+    --dark: #080808;
+    --dark2: #0F0F0F;
+    --dark3: #161616;
+    --dark4: #1E1E1E;
+    --border: rgba(201,150,42,0.18);
+    --border2: rgba(255,255,255,0.06);
+    --text: #F2EDE6;
+    --text2: #A89880;
+    --text3: #5C5248;
+    --red: #C04040;
+    --blue: #3A82C4;
+    --green: #2A9E70;
+    --pink: #C44E82;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,150,42,0.10) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,150,42,0.05) 0%, transparent 60%);
+  }
+
+  /* animated gold orb */
+  .orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,150,42,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    animation: pulse 8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -55%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -55%) scale(1.15); opacity: 0.6; }
+  }
+
+  /* grid lines */
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,150,42,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,150,42,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  /* logo */
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s ease both;
+  }
+  .logo-mark {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #080808;
+    letter-spacing: 1px;
+    box-shadow: 0 0 30px rgba(201,150,42,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .logo-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text2);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* hero headline */
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+    opacity: 0;
+  }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+    opacity: 0;
+  }
+  .hero-h1 .line1 { display: block; color: var(--text); }
+  .hero-h1 .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite, fadeDown 0.8s 0.2s ease both;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+
+  .hero-tagline {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 1.5rem auto 2.5rem;
+    line-height: 1.8;
+    font-weight: 300;
+    animation: fadeDown 0.8s 0.35s ease both;
+    opacity: 0;
+  }
+
+  /* stats */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    animation: fadeDown 0.8s 0.45s ease both;
+    opacity: 0;
+    margin-bottom: 3rem;
+  }
+  .stat-item {
+    padding: 1.2rem 2.5rem;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; height: 60%;
+    width: 1px;
+    background: var(--border);
+  }
+  .stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+  }
+  .stat-l {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text3);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeIn 1s 1s ease both;
+    opacity: 0;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3rem;
+  }
+  .label-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .label-line.right {
+    background: linear-gradient(to left, var(--border), transparent);
+  }
+  .label-text {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 60px);
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--dark3);
+    border: 1px solid var(--border2);
+    border-radius: 18px;
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.3s, transform 0.25s;
+    cursor: pointer;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201,150,42,0.07), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .card:hover::before { opacity: 1; }
+
+  /* card top accent line */
+  .card-accent {
+    position: absolute;
+    top: 0; left: 20px; right: 20px;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover .card-accent { opacity: 1; }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+    gap: 10px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ci-gold { background: rgba(201,150,42,0.12); }
+  .ci-blue { background: rgba(58,130,196,0.12); }
+  .ci-green { background: rgba(42,158,112,0.12); }
+  .ci-pink { background: rgba(196,78,130,0.12); }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .b-hot { background: rgba(196,78,130,0.15); color: #D06090; border: 1px solid rgba(196,78,130,0.25); }
+  .b-new { background: rgba(201,150,42,0.12); color: var(--gold-light); border: 1px solid rgba(201,150,42,0.25); }
+  .b-open { background: rgba(42,158,112,0.12); color: #3ABE8A; border: 1px solid rgba(42,158,112,0.25); }
+  .b-fund { background: rgba(58,130,196,0.12); color: #6AAADE; border: 1px solid rgba(58,130,196,0.25); }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 1.1rem;
+    font-weight: 300;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    font-size: 10px;
+    background: var(--dark4);
+    color: var(--text3);
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border2);
+  }
+  .deadline {
+    font-size: 11px;
+    color: #C05050;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+  }
+  .cta svg { transition: transform 0.2s; }
+  .card:hover .cta svg { transform: translateX(-3px); }
+
+  /* featured card */
+  .card.featured {
+    border-color: rgba(201,150,42,0.25);
+    background: linear-gradient(135deg, #161614 0%, #121210 100%);
+    grid-column: span 2;
+  }
+  @media (max-width: 700px) { .card.featured { grid-column: span 1; } }
+
+  .card.featured .card-title { font-size: 18px; }
+  .card.featured .card-desc { font-size: 13.5px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    border-top: 1px solid var(--border2);
+    margin-top: 4rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg, var(--text3), var(--gold), var(--text3));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 5s linear infinite;
+    margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--text3);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── BY LINE ── */
+  .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: rgba(201,150,42,0.04);
+    margin-top: 1rem;
+  }
+  .byline-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .byline-text {
+    font-size: 12px;
+    color: var(--text2);
+    letter-spacing: 1px;
+  }
+  .byline-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .stats { gap: 0; }
+    .stat-item { padding: 1rem 1.5rem; }
+    .section { padding: 3.5rem 1.2rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="orb"></div>
+
+  <div class="hero-content">
+    <div class="logo">
+      <div class="logo-mark">BNS</div>
+      <div>
+        <div class="logo-name">Business Club</div>
+        <div class="logo-sub">Opportunities Hub</div>
+      </div>
+    </div>
+
+    <p class="hero-eyebrow">Your Gateway to Global Opportunities</p>
+
+    <h1 class="hero-h1">
+      <span class="line1">الفرص</span>
+      <span class="line2">هنا</span>
+    </h1>
+
+    <p class="hero-tagline">
+      مكان واحد لكل مسابقة، تدريب، انترن شيب، وتطوع محلي وعالمي<br>
+      فرص جديدة بتتضاف كل يوم لأعضاء BNS 🚀
+    </p>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-n">6</div>
+        <div class="stat-l">Active Opportunities</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">100+</div>
+        <div class="stat-l">Tech Companies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">5</div>
+        <div class="stat-l">Countries</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── COMPETITIONS & PROGRAMS ── -->
+<section class="section">
+  <div class="section-label">
+    <div class="label-line"></div>
+    <span class="label-text">Competitions & Programs</span>
+    <div class="label-line right"></div>
+  </div>
+
+  <h2 class="section-title reveal">مسابقات وبرامج</h2>
+  <p class="section-sub reveal">اختار فرصتك اللي هتغير مسارك</p>
+
+  <div class="cards-grid">
+
+    <!-- FEATURED: African AI Competition -->
+    <a class="card featured reveal" href="https://ele-vate.co.za/african-youth-in-artificial-intelligence-and-robotics" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-gold">🤖</div>
+        <span class="badge b-hot">🔥 Hot</span>
+      </div>
+      <div class="card-title">مسابقة الرئاسة الأفريقية للذكاء الاصطناعي والروبوتات — النسخة الثالثة</div>
+      <div class="card-desc">
+        برعاية وزارة الاتصالات وتكنولوجيا المعلومات. حوّل فكرتك لتطبيق يحل تحديات القارة الأفريقية.
+        12 محوراً: رعاية صحية، تعليم، زراعة، مناخ، FinTech، روبوتات، وأكثر. التواصل المباشر مع كبار المستثمرين وصنّاع القرار.
+      </div>
+      <div class="card-tags">
+        <span class="tag">18–35 سنة</span>
+        <span class="tag">Africa</span>
+        <span class="tag">AI & Robotics</span>
+        <span class="tag">وزارة الاتصالات</span>
+        <span class="tag">ITU Summit</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline">⏰ Deadline: 30 June 2026</div>
+        <div class="cta">
+          سجّل الآن
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- MENA Digital Summer School -->
+    <a class="card reveal reveal-delay-1" href="https://docs.google.com/forms/d/e/1FAIpQLSf0DrYd0fBdIj9THjC4SO4B-hmWR_-MZcZLfT9CJs8G0_8F1Q/viewform" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-pink">🌍</div>
+        <span class="badge b-new">Fully Funded</span>
+      </div>
+      <div class="card-title">MENA Digital Summer School 2026 — برلين</div>
+      <div class="card-desc">
+        للشباب 20–40 سنة اللي عندهم مشروع في التحول الرقمي. مموّل بالكامل من مؤسسة كانديد الألمانية: سفر + إقامة + مواصلات. أكتوبر في برلين 🇩🇪
+      </div>
+      <div class="card-tags">
+        <span class="tag">20–40 سنة</span>
+        <span class="tag">Berlin 🇩🇪</span>
+        <span class="tag">MENA</span>
+        <span class="tag">Fully Funded</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline">⏰ Deadline: 5 June 2026</div>
+        <div class="cta">
+          قدّم الآن
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- AYFN Korea -->
+    <a class="card reveal reveal-delay-2" href="https://brightscholarship.com/ayfn-autumn-culture-camp-2026-in-south-korea/" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-green">🇰🇷</div>
+        <span class="badge b-fund">Fully Funded</span>
+      </div>
+      <div class="card-title">AYFN Autumn Culture Camp 2026 — South Korea</div>
+      <div class="card-desc">
+        مخيم ثقافي مموّل بالكامل لكل الجنسيات. من 1 لـ 6 نوفمبر 2026 في كوريا الجنوبية. تجربة دولية لا تتفوّتها.
+      </div>
+      <div class="card-tags">
+        <span class="tag">All Nationalities</span>
+        <span class="tag">South Korea 🇰🇷</span>
+        <span class="tag">Culture</span>
+        <span class="tag">Fully Funded</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline">⏰ Deadline: 15 July 2026</div>
+        <div class="cta">
+          اعرف أكثر
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- COP31 -->
+    <a class="card reveal reveal-delay-3" href="https://www.linkedin.com/posts/the-british-university-in-egypt_cop31simulation-cop31turkey-thebritishuniversityinegypt-activity-7466113114191708160-CuNE" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-blue">🌱</div>
+        <span class="badge b-new">New</span>
+      </div>
+      <div class="card-title">COP 31 Simulation — الجامعة البريطانية في مصر</div>
+      <div class="card-desc">
+        محاكاة مؤتمر المناخ الدولي COP31. تجربة دبلوماسية ومناخية حقيقية — تمثّل دولتك وناقش مستقبل الكوكب.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Climate</span>
+        <span class="tag">Simulation</span>
+        <span class="tag">Egypt 🇪🇬</span>
+        <span class="tag">BUE</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline" style="color: var(--text3);">📌 See LinkedIn for dates</div>
+        <div class="cta">
+          LinkedIn
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INTERNSHIPS ── -->
+<section class="section">
+  <div class="section-label">
+    <div class="label-line"></div>
+    <span class="label-text">Internships & Training</span>
+    <div class="label-line right"></div>
+  </div>
+
+  <h2 class="section-title reveal">انترن شيب وتدريبات</h2>
+  <p class="section-sub reveal">للشباب اللي في مجال التك — 100+ شركة عارضة</p>
+
+  <div class="cards-grid">
+
+    <a class="card reveal" href="https://docs.google.com/spreadsheets/d/1vISASoDvhAyEH0EabNntBlhAAYrRe5B2/edit?gid=334937316#gid=334937316" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-blue">📊</div>
+        <span class="badge b-open">Available</span>
+      </div>
+      <div class="card-title">قائمة شركات التك — الشيت الأول</div>
+      <div class="card-desc">
+        أكثر من 100 شركة عارضة فرص انترن شيب في مجال التكنولوجيا. شيت منظّم جاهز للمراجعة الفورية.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Tech</span>
+        <span class="tag">Internship</span>
+        <span class="tag">100+ Companies</span>
+        <span class="tag">Google Sheets</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline" style="color: var(--green);">✅ متاح الآن</div>
+        <div class="cta">
+          افتح الشيت
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="card reveal reveal-delay-1" href="https://docs.google.com/spreadsheets/d/1Nq2qIfrPW3swHADDGCsrkhsfm2DdKRVqyIdAQAKcbro/edit?gid=0#gid=0" target="_blank">
+      <div class="card-accent"></div>
+      <div class="card-head">
+        <div class="card-icon ci-blue">📋</div>
+        <span class="badge b-open">Available</span>
+      </div>
+      <div class="card-title">قائمة شركات التك — الشيت الثاني</div>
+      <div class="card-desc">
+        شيت ثاني مكمّل للأول — فرص إضافية وشركات جديدة في قطاع التك مش موجودة في الشيت الأول.
+      </div>
+      <div class="card-tags">
+        <span class="tag">Tech</span>
+        <span class="tag">Internship</span>
+        <span class="tag">Google Sheets</span>
+      </div>
+      <div class="card-foot">
+        <div class="deadline" style="color: var(--green);">✅ متاح الآن</div>
+        <div class="cta">
+          افتح الشيت
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">BNS</div>
+  <p class="footer-tagline">Business Club — Opportunities Hub</p>
+
+  <div class="byline">
+    <div class="byline-dot"></div>
+    <span class="byline-text">Built with passion by</span>
+    <span class="byline-name">Hassan El-Deeb</span>
+    <div class="byline-dot"></div>
+  </div>
+
+  <p style="font-size:11px; color:var(--text3); margin-top:2rem; letter-spacing:2px;">
+    NEW OPPORTUNITIES ADDED DAILY &nbsp;•&nbsp; STAY UPDATED
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Card mouse-tracking glow
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+</script>
+</body>
+</html>
